@@ -1,0 +1,16 @@
+{
+  "name": "tableflow-vibeathon",
+  "version": "1.0.0",
+  "private": true,
+  "description": "TableFlow - Restaurant Table Reservations & Seating Management (Stark Vibe-a-Thon 2026)",
+  "scripts": {
+    "dev": "concurrently -n API,WEB -c cyan,green \"npm run dev:server\" \"npm run dev:client\"",
+    "dev:server": "npm --prefix server run dev",
+    "dev:client": "npm --prefix client run dev",
+    "build": "npm --prefix server run build && npm --prefix client run build",
+    "start": "npm --prefix server run start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  }
+}
