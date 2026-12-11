@@ -19,6 +19,20 @@ Restaurants frequently struggle with double-booked tables during peak hours, poo
   - Self-service booking lookup and cancellation by confirmation code.
 - **Demo Reset**: One-click **Reset Demo** button in the header to restore clean sample shift data anytime.
 
+## Screenshots
+
+### Host Console — Live KPIs & Interactive Floor Plan
+![Host Console Floor Plan](docs/screenshots/host-floor-plan.png)
+
+### Host Console — Reservations Schedule
+![Host Console Reservations](docs/screenshots/host-reservations.png)
+
+### Host Console — Walk-in Waitlist Queue
+![Host Console Waitlist](docs/screenshots/host-waitlist.png)
+
+### Guest Booking Portal — Self-Service Booking & Lookup
+![Guest Booking Portal](docs/screenshots/guest-portal.png)
+
 ## Selected Technology Stack
 - **Frontend**: React 19 + TypeScript + Vite + Tailwind CSS v4 + Lucide Icons
 - **Backend**: Node.js v24 + Express + TypeScript (`tsx`)
