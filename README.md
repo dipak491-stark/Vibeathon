@@ -73,15 +73,19 @@ npm run build
 
 ## Testing Summary
 - **Production Build (`npm run build`)**: Passed with 0 TypeScript or Vite bundling errors for both `server` and `client`.
-- **End-to-End Integration Tests (against live `localhost:4000` & `localhost:5173`)**:
-  - Verified `GET /api/health` (`ok`), `GET http://localhost:5173` (HTTP `200`), and seeded 13 tables / 6 reservations / 2 waitlist entries.
-  - Verified invalid reservation input returns HTTP `400`.
-  - Verified real-time availability check (`GET /api/availability`), reservation creation (`POST /api/reservations` -> `TF-XXXX` + best-fit table), and code lookup (`GET /api/reservations/lookup/:code`).
-  - Verified reservation lifecycle (`confirmed` → `seated` → `completed`) updates table statuses (`reserved` → `occupied` → `cleaning`).
-  - Verified walk-in waitlist creation and one-click `Seat Best Table` (`POST /api/waitlist/:id/seat`).
-  - Verified table creation and deletion (`POST /api/tables`, `DELETE /api/tables/:id`) and `POST /api/demo/reset`.
+- **Chrome Browser UI QA (`http://localhost:5173/`)**:
+  - Verified clean initial load with 13 tables, 4 KPIs, and 4 Zone Load bars with 0 React/JS runtime errors and 0 failed API requests.
+  - Verified **Floor Plan**: Zone filtering (`Patio` / `All`), Seat Walk-in (`T2`), Bus/Clean, Mark Ready, and real-time KPI & Zone Load updates.
+  - Verified **Reservations**: Search (`TF-1042`), Seat party (`T3` → Occupied), and New Reservation modal with live slot loading (`TF-1801`).
+  - Verified **Walk-in Waitlist**: Add walk-in party and 1-click **Seat Best Table** auto-assignment with live KPI updates.
+  - Verified **Guest Booking Portal**: Book table with instant `TF-XXXX` confirmation screen, lookup by code, and self-service cancellation.
+  - Verified **Reset Demo**: Restores clean seeded shift state across all views.
+- **API & Validation Tests (`http://localhost:4000/api`)**:
+  - Verified invalid booking input returns `HTTP 400`.
+  - Verified table capacity limit (20 guests when max table is 8) returns `HTTP 409`.
+  - Verified time-slot overlap conflict (5 guests in `Booth` at `19:30` when `B3` is booked) returns `HTTP 409`.
 
 ## Known Limitations
 - **Authentication**: Single-workspace demo mode without user login/RBAC (intended for fast host stand & guest portal demonstration).
 - **SMS/Email Notifications**: Booking codes and waitlist estimates are displayed in-app rather than sent via external SMS/email providers.
-- **Browser Automation**: Automated Chrome DevTools UI click-through timed out waiting for browser remote debugging approval; all API routes, validation, and frontend HTTP serving were verified directly against the live servers.
+- **Form Accessibility**: Minor Chrome DevTools autofill/label lint issues on modal inputs (no functional impact).

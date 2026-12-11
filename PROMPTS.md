@@ -25,3 +25,7 @@ This file records the actual prompts and key architectural decisions used during
 ## Prompt 5: End-to-End QA Testing & Final Submission
 - **Time:** 16:42 – 16:46 IST
 - **Purpose:** Verified live API & frontend HTTP 200, invalid input validation (HTTP 400), reservation creation & lookup, seat → complete status transitions, waitlist best-fit seating, table CRUD, and demo reset. Updated `README.md` and `PROMPTS.md` and pushed final submission to `main`.
+
+## Prompt 6: Final Competition-Readiness Verification
+- **Time:** 16:55 – 17:00 IST
+- **Purpose:** Executed full Chrome browser UI verification across Floor Plan, Reservations, Walk-in Waitlist, Guest Booking Portal, and Demo Reset; verified reservation overlap (`HTTP 409`) and capacity (`HTTP 409`) validation; verified clean backend logs and production build (`npm run build`); updated `README.md` and `PROMPTS.md` and pushed final commit to `origin/main`.
