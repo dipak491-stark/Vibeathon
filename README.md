@@ -89,3 +89,8 @@ npm run build
 - **Authentication**: Single-workspace demo mode without user login/RBAC (intended for fast host stand & guest portal demonstration).
 - **SMS/Email Notifications**: Booking codes and waitlist estimates are displayed in-app rather than sent via external SMS/email providers.
 - **Form Accessibility**: Minor Chrome DevTools autofill/label lint issues on modal inputs (no functional impact).
+
+
+## Developer
+
+Developed by Dipak Narkhede
